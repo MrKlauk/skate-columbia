@@ -3,6 +3,8 @@ import Hero from "../../components/hero/Hero";
 import Spot from "../../components/spot/Spot";
 import SpotDialogue from "../../components/spot_dialogue/SpotDialogue";
 import AddSpotDialog from "../../components/addSpotDialog/AddSpotDialog";
+import EditSpotDialog from "../../components/editSpotDialog/EditSpotDialog";
+import DeleteSpotDialog from "../../components/deleteSpotDialog/DeleteSpotDialog";
 import { API_BASE_URL } from "../../config";
 import "./Spots.css";
 
@@ -10,6 +12,8 @@ const Spots = () => {
     const [spots, setSpots] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selected, setSelected] = useState(null);
+    const [editing, setEditing] = useState(null);
+    const [deleting, setDeleting] = useState(null);
     const [showAdd, setShowAdd] = useState(false);
 
     useEffect(() => {
@@ -27,6 +31,16 @@ const Spots = () => {
 
     const addSpot = (spot) => {
         setSpots((prev) => [...prev, spot]);
+    };
+
+    const saveSpot = (updated) => {
+        setSpots((prev) => prev.map((s) => (s._id === updated._id ? updated : s)));
+        setSelected(updated);
+    };
+
+    const deleteSpot = (id) => {
+        setSpots((prev) => prev.filter((s) => s._id !== id));
+        setSelected(null);
     };
 
     return (
@@ -47,9 +61,28 @@ const Spots = () => {
                     </div>
                 )}
             </section>
-            <SpotDialogue item={selected} onClose={() => setSelected(null)} />
+            <SpotDialogue
+                item={selected}
+                onClose={() => setSelected(null)}
+                onEdit={(spot) => { setEditing(spot); setSelected(null); }}
+                onDelete={(spot) => { setDeleting(spot); setSelected(null); }}
+            />
             {showAdd && (
                 <AddSpotDialog onAdd={addSpot} onClose={() => setShowAdd(false)} />
+            )}
+            {editing && (
+                <EditSpotDialog
+                    spot={editing}
+                    onSave={saveSpot}
+                    onClose={() => setEditing(null)}
+                />
+            )}
+            {deleting && (
+                <DeleteSpotDialog
+                    spot={deleting}
+                    onDelete={deleteSpot}
+                    onClose={() => setDeleting(null)}
+                />
             )}
         </>
     );

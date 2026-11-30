@@ -1,0 +1,68 @@
+.delete-spot-dialogue {
+    max-width: 480px;
+}
+
+.delete-spot-title {
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e74c3c;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.delete-spot-text {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.delete-spot-text strong {
+    color: var(--gold);
+}
+
+.delete-spot-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.delete-spot-actions button {
+    flex: 1;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 4px;
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.delete-spot-actions .delete-btn {
+    background: #e74c3c;
+    color: var(--white);
+}
+
+.delete-spot-actions .delete-btn:hover:not(:disabled) {
+    background: #c0392b;
+}
+
+.delete-spot-actions .cancel-btn {
+    background: var(--card);
+    color: var(--white);
+    border: 1px solid var(--card-line);
+}
+
+.delete-spot-actions .cancel-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+}
+
+.delete-spot-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

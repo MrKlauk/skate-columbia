@@ -1,7 +1,7 @@
 import "./SpotDialogue.css";
 import { images } from "../../images";
 
-const SpotDialogue = ({ item, onClose }) => {
+const SpotDialogue = ({ item, onClose, onEdit, onDelete }) => {
     if (!item) return null;
 
     return (
@@ -43,6 +43,10 @@ const SpotDialogue = ({ item, onClose }) => {
                     <div className="dialogue-section">
                         <h3>Location</h3>
                         <p>{item.location}</p>
+                    </div>
+                    <div className="dialogue-actions">
+                        <button className="edit-btn" onClick={() => onEdit(item)}>Edit</button>
+                        <button className="delete-btn" onClick={() => onDelete(item)}>Delete</button>
                     </div>
                 </div>
             </div>

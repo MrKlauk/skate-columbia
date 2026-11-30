@@ -149,6 +149,43 @@
     color: var(--gold);
 }
 
+.dialogue-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.dialogue-actions button {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 0;
+}
+
+.dialogue-actions .edit-btn {
+    background: var(--gold);
+    color: var(--darker);
+}
+
+.dialogue-actions .edit-btn:hover {
+    background: var(--white);
+}
+
+.dialogue-actions .delete-btn {
+    background: #e74c3c;
+    color: var(--white);
+}
+
+.dialogue-actions .delete-btn:hover {
+    background: #c0392b;
+}
+
 @media (max-width: 700px) {
     .dialogue-backdrop {
         padding: 20px 12px;
