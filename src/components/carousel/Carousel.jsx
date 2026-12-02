@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Carousel.css";
 import { images } from "../../images";
+import { API_BASE_URL } from "../../config";
 
 const Carousel = ({ slides }) => {
     const [index, setIndex] = useState(0);
@@ -31,7 +32,7 @@ const Carousel = ({ slides }) => {
                     <div
                         key={i}
                         className={`carousel-slide ${i === index ? "active" : ""}`}
-                        style={{ backgroundImage: `var(--overlay), url(${images[slide.img_name]})` }}
+                        style={{ backgroundImage: `var(--overlay), url(${images[slide.img_name] || `${API_BASE_URL}/images/${slide.img_name}`})` }}
                     >
                         <div className="carousel-info">
                             <span className="carousel-tag">{slide.tag1}</span>

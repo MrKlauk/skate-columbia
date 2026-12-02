@@ -1,6 +1,7 @@
 import { motion, useMotionValue, animate } from "motion/react";
 import "./Spot.css";
 import { images } from "../../images";
+import { API_BASE_URL } from "../../config";
 
 const Spot = ({ item, onClick }) => {
     const x = useMotionValue(0);
@@ -22,7 +23,11 @@ const Spot = ({ item, onClick }) => {
             style={{ x, y, rotate, scale }}
             onClick={onClick}
         >
-            <img className="spot-img" src={images[item.img_name]} alt={item.title} />
+            <img
+                className="spot-img"
+                src={images[item.img_name] || `${API_BASE_URL}/images/${item.img_name}`}
+                alt={item.title}
+            />
             <div className="spot-body">
                 <div className="spot-head">
                     <h3>{item.title}</h3>

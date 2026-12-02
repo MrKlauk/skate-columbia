@@ -1,29 +1,24 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { API_BASE_URL } from "../../config";
+import { images } from "../../images";
 import "./EditSpotDialog.css";
-
-const IMAGE_OPTIONS = [
-    "owens-field2.jpg",
-    "irmo-skate-park.jpg",
-    "russell.jpg",
-    "close-hipp.jpg",
-    "t-coop.jpg",
-    "gambrell.jpg",
-];
 
 const TAG1_OPTIONS = ["Park", "Street"];
 
 const EditSpotDialog = ({ spot, onSave, onClose }) => {
     const [inputs, setInputs] = useState({
         title: spot.title,
-        img_name: spot.img_name,
         tag1: spot.tag1,
         tag2: spot.tag2,
         description: spot.description,
         rating: spot.rating,
         location: spot.location,
     });
+    const [img, setImg] = useState(null);
+    const [imgPreview, setImgPreview] = useState(
+        images[spot.img_name] || `${API_BASE_URL}/images/${spot.img_name}`
+    );
     const [errors, setErrors] = useState({});
     const [sending, setSending] = useState(false);
 
@@ -31,6 +26,12 @@ const EditSpotDialog = ({ spot, onSave, onClose }) => {
         const { name, value } = e.target;
         setInputs((v) => ({ ...v, [name]: value }));
         setErrors((er) => ({ ...er, [name]: "" }));
+    };
+
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        setImg(file);
+        setImgPreview(file ? URL.createObjectURL(file) : imgPreview);
     };
 
     const validate = () => {
@@ -54,10 +55,18 @@ const EditSpotDialog = ({ spot, onSave, onClose }) => {
         setSending(true);
 
         try {
+            const formData = new FormData();
+            formData.append("title", inputs.title);
+            formData.append("tag1", inputs.tag1);
+            formData.append("tag2", inputs.tag2);
+            formData.append("description", inputs.description);
+            formData.append("rating", inputs.rating);
+            formData.append("location", inputs.location);
+            if (img) formData.append("img", img);
+
             const response = await fetch(`${API_BASE_URL}/api/cards/${spot._id}`, {
                 method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(inputs),
+                body: formData,
             });
 
             if (response.ok) {
@@ -91,10 +100,9 @@ const EditSpotDialog = ({ spot, onSave, onClose }) => {
                             {errors.title && <span className="error">{errors.title}</span>}
                         </p>
                         <p>
-                            <label>Image</label>
-                            <select name="img_name" value={inputs.img_name} onChange={handleChange}>
-                                {IMAGE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
-                            </select>
+                            <label>Image (leave blank to keep current)</label>
+                            <input type="file" accept="image/*" onChange={handleImageChange} />
+                            {imgPreview && <img src={imgPreview} alt="preview" className="img-preview" />}
                         </p>
                         <p>
                             <label>Type</label>

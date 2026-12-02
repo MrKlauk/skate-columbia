@@ -3,45 +3,45 @@ import toast from "react-hot-toast";
 import { API_BASE_URL } from "../../config";
 import "./AddSpotDialog.css";
 
-const IMAGE_OPTIONS = [
-    "owens-field2.jpg",
-    "irmo-skate-park.jpg",
-    "russell.jpg",
-    "close-hipp.jpg",
-    "t-coop.jpg",
-    "gambrell.jpg",
-];
-
 const TAG1_OPTIONS = ["Park", "Street"];
 
 const AddSpotDialog = ({ onAdd, onClose }) => {
     const [inputs, setInputs] = useState({
         title: "",
-        img_name: IMAGE_OPTIONS[0],
         tag1: TAG1_OPTIONS[0],
         tag2: "",
         description: "",
         rating: 3,
         location: "",
     });
+    const [img, setImg] = useState(null);
+    const [imgPreview, setImgPreview] = useState(null);
     const [errors, setErrors] = useState({});
     const [sending, setSending] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
         setInputs((v) => ({ ...v, [name]: value }));
-        setErrors((e) => ({ ...e, [name]: "" }));
+        setErrors((er) => ({ ...er, [name]: "" }));
+    };
+
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        setImg(file);
+        setImgPreview(file ? URL.createObjectURL(file) : null);
+        setErrors((er) => ({ ...er, img: "" }));
     };
 
     const validate = () => {
-        const e = {};
-        if (inputs.title.trim().length < 3) e.title = "Title must be at least 3 characters";
-        if (inputs.tag2.trim().length < 2) e.tag2 = "Tag 2 is required";
-        if (inputs.description.trim().length < 10) e.description = "Description must be at least 10 characters";
-        if (inputs.location.trim().length < 3) e.location = "Location is required";
+        const er = {};
+        if (inputs.title.trim().length < 3) er.title = "Title must be at least 3 characters";
+        if (inputs.tag2.trim().length < 2) er.tag2 = "Tag 2 is required";
+        if (inputs.description.trim().length < 10) er.description = "Description must be at least 10 characters";
+        if (inputs.location.trim().length < 3) er.location = "Location is required";
         const r = parseInt(inputs.rating);
-        if (isNaN(r) || r < 1 || r > 5) e.rating = "Rating must be between 1 and 5";
-        return e;
+        if (isNaN(r) || r < 1 || r > 5) er.rating = "Rating must be between 1 and 5";
+        if (!img) er.img = "Please upload an image";
+        return er;
     };
 
     const onSubmit = async (e) => {
@@ -54,10 +54,18 @@ const AddSpotDialog = ({ onAdd, onClose }) => {
         setSending(true);
 
         try {
+            const formData = new FormData();
+            formData.append("title", inputs.title);
+            formData.append("tag1", inputs.tag1);
+            formData.append("tag2", inputs.tag2);
+            formData.append("description", inputs.description);
+            formData.append("rating", inputs.rating);
+            formData.append("location", inputs.location);
+            formData.append("img", img);
+
             const response = await fetch(`${API_BASE_URL}/api/cards`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(inputs),
+                body: formData,
             });
 
             if (response.ok) {
@@ -92,9 +100,9 @@ const AddSpotDialog = ({ onAdd, onClose }) => {
                         </p>
                         <p>
                             <label>Image</label>
-                            <select name="img_name" value={inputs.img_name} onChange={handleChange}>
-                                {IMAGE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
-                            </select>
+                            <input type="file" accept="image/*" onChange={handleImageChange} />
+                            {imgPreview && <img src={imgPreview} alt="preview" className="img-preview" />}
+                            {errors.img && <span className="error">{errors.img}</span>}
                         </p>
                         <p>
                             <label>Type</label>

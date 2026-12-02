@@ -4,15 +4,14 @@ import Hero from "../../components/hero/Hero";
 import Carousel from "../../components/carousel/Carousel";
 import MapEmbed from "../../components/mapEmbed/MapEmbed";
 import { images } from "../../images";
+import { API_BASE_URL } from "../../config";
 import "./Home.css";
-
-const API_URL = "https://skatecolumbia-backend-1.onrender.com/api/cards";
 
 const Home = () => {
     const [featured, setFeatured] = useState([]);
 
     useEffect(() => {
-        fetch(API_URL)
+        fetch(`${API_BASE_URL}/api/cards`)
             .then((res) => res.json())
             .then((data) => {
                 setFeatured(

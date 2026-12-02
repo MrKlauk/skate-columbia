@@ -1,5 +1,6 @@
 import "./ShopDialogue.css";
 import { images } from "../../images";
+import { API_BASE_URL } from "../../config";
 
 const ShopDialogue = ({ item, onClose }) => {
     if (!item) return null;
@@ -12,7 +13,7 @@ const ShopDialogue = ({ item, onClose }) => {
                 <span className="dialogue-close" onClick={onClose}>&times;</span>
                 <div
                     className="dialogue-hero"
-                    style={{ backgroundImage: `url(${images[item.img_name]})` }}
+                    style={{ backgroundImage: `url(${images[item.img_name] || `${API_BASE_URL}/images/${item.img_name}`})` }}
                 >
                     <div className="dialogue-hero-tags">
                         <span className="tag">{item.tag1}</span>

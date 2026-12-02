@@ -1,6 +1,7 @@
 import { motion, useMotionValue, animate } from "motion/react";
 import "./Trick.css";
 import { images } from "../../images";
+import { API_BASE_URL } from "../../config";
 
 const Trick = ({ item, onClick }) => {
     const x = useMotionValue(0);
@@ -22,7 +23,11 @@ const Trick = ({ item, onClick }) => {
             style={{ x, y, rotate, scale }}
             onClick={onClick}
         >
-            <img className="trick-img" src={images[item.img_name]} alt={item.title} />
+            <img
+                className="trick-img"
+                src={images[item.img_name] || `${API_BASE_URL}/images/${item.img_name}`}
+                alt={item.title}
+            />
             <div className="trick-body">
                 <div className="trick-head">
                     <h3>{item.title}</h3>
